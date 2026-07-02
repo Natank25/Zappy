@@ -207,7 +207,7 @@ namespace Zappy {
             box.SetMax(max + player.getPosition());
             raylib::Vector3 min(box.GetMin());
             box.SetMin(min + player.getPosition());
-            if (box.CheckCollision(camera.GetMouseRay(mouse))) {
+            if (box.CheckCollision(ray)) {
                 leftClick = false;
                 _selectPlayer = id;
                 _selectTile = std::nullopt;

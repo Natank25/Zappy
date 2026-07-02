@@ -27,7 +27,8 @@ namespace Zappy {
         _levelText.setFont(font);
         _levelText.setFontSize(TEXT_SIZE);
         _levelText.setColor(raylib::Color::White());
-        _levelText.setStr("Level : " + std::to_string(level));
+        auto strLevel = std::to_string(level) + " -> " + std::to_string(level + 1);
+        _levelText.setStr("Level : " + strLevel);
         _posText.setFont(font);
         _posText.setFontSize(TEXT_SIZE);
         _posText.setColor(raylib::Color::White());

@@ -238,9 +238,11 @@ namespace Zappy {
         for (auto &tile : this->_tiles) {
             raylib::BoundingBox box = _tileModel.GetBoundingBox();
             raylib::Vector3 max(box.GetMax());
-            box.SetMax(max * tile.getScale() + tile.getPosition());
+            auto scale = tile.getScale();
+            scale.y = 0.01;
+            box.SetMax(max * scale + tile.getPosition());
             raylib::Vector3 min(box.GetMin());
-            box.SetMin(min * tile.getScale() + tile.getPosition());
+            box.SetMin(min * scale + tile.getPosition());
             if (box.CheckCollision(camera.GetMouseRay(mouse))) {
                 leftClick = false;
                 _selectTile = i;

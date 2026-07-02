@@ -60,7 +60,7 @@ namespace Zappy {
         Shared::Utils::logMsg(_logFile, "Server Close.");
     }
 
-    unsigned int Server::initSeed(std::vector<std::string> args)
+    unsigned int Server::initSeed(std::vector<std::string> &args)
     {
         try {
             _seed = Parser::ArgsParser::getArgSize(args, "-s");
